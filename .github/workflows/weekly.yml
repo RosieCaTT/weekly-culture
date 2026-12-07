@@ -1,9 +1,10 @@
-# Every Monday evening in Brisbane: build last week's issue as a preview and ask for a review.
-name: Weekly issue
+# Run by hand: build one week's issue as a preview and ask for a review.
+# To go back to automatic Mondays, add under "on:":
+#   schedule:
+#     - cron: "17 8 * * 1"   # 08:17 UTC on Monday = 18:17 in Brisbane
+name: Build an issue
 
 on:
-  schedule:
-    - cron: "17 8 * * 1"   # 08:17 UTC on Monday = 18:17 in Brisbane
   workflow_dispatch:
     inputs:
       start:

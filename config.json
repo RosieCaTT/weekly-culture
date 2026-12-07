@@ -2,7 +2,9 @@
  "site": {
   "name": "The Weekly Culture",
   "subtitle": "Curated advances in bioinformatics and microbial ecology",
-  "timezone": "Australia/Brisbane"
+  "timezone": "Australia/Brisbane",
+  "schedule": "manual"
+
  },
  "about": {
   "name": "Rory Chao",

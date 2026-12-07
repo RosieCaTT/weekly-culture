@@ -7,7 +7,7 @@ an AI model (OpenAI by default) curates and GitHub Pages serves. Nothing goes li
 
 | When | Workflow | What happens |
 |---|---|---|
-| Monday 18:17 Brisbane | **Weekly issue** | Fetches last week's bioRxiv preprints and new PubMed papers, asks the AI model to pick 25 and summarise them, checks every DOI against Crossref, publishes a preview and opens a `Review YYYY-Www` issue (GitHub emails you). |
+| When you run it | **Build an issue** | Fetches last week's bioRxiv preprints and new PubMed papers, asks the AI model to pick 25 and summarise them, checks every DOI against Crossref, publishes a preview and opens a `Review YYYY-Www` issue (GitHub emails you). |
 | When you are happy | **Publish an issue** | Drops any paper numbers you type in, moves the week into the archive, updates the site and closes the review issue. |
 | Whenever you change a file | **Deploy site** | Rebuilds and redeploys, so edits to `config.json` show up within a minute or two. |
 
@@ -24,7 +24,7 @@ an AI model (OpenAI by default) curates and GitHub Pages serves. Nothing goes li
 
 ## 每周流程（中文）
 
-1. 每周一晚上，GitHub 会发来一封标题为 `Review 2026-W50` 的邮件。
+1. 想出新一期时：**Actions** → **Build an issue** → **Run workflow**（日期留空 = 上一周），约 5–8 分钟后收到 `Review 2026-W50` 邮件。
 2. 打开邮件里的预览链接，从头看一遍。每篇论文前面的黄色数字是它的编号。
 3. 打开仓库的 **Actions** → **Publish an issue** → **Run workflow**。要删掉的论文，在框里填编号，比如 `3, 7`；全部保留就留空。然后点绿色的 **Run workflow**。
 4. 一两分钟后网站更新，那个 Review issue 会自动关闭。

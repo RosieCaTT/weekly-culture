@@ -241,7 +241,7 @@ footer p{margin:0 0 7px;max-width:60em}
 </style>
 <section id="archive"><div class="wrap">
 <h2>Archive</h2>
-<p class="lede">One plate per week. Earlier issues stay exactly as they were published.</p>
+<p class="lede">One plate per issue. Earlier issues stay exactly as they were published.</p>
 <div class="plates" id="plates"></div>
 </div></section>
 
@@ -311,7 +311,7 @@ $("navlinks").innerHTML=`<b><a href="${root}">${esc(D.site.name)}</a></b><a href
   SECS.map(s=>`<a href="#${s.id}">${esc(s.short||s.name)}</a>`).join("")+`<a href="#archive">Archive</a><a href="#about">About</a>`;
 if(preview){$("pv").hidden=false;$("pv").innerHTML=`<b>Preview, not yet published.</b> The yellow numbers are what you type into the Publish form to drop a paper.`}
 if(D.kind==="archive"&&D.archive.length&&D.archive[0].week!==iss.issue){$("older").hidden=false;$("older").innerHTML=`This is an earlier issue. <a href="${root}">Read the latest</a>`}
-$("aboutSite").textContent=`A weekly culture of new work in bioinformatics and microbial ecology, with environmental microbiology and the engineered systems in between. It is built every Monday in ${D.site.timezone.split("/").pop().replace(/_/g," ")} and covers the previous Monday to Sunday.`;
+$("aboutSite").textContent=`A weekly culture of new work in bioinformatics and microbial ecology, with environmental microbiology and the engineered systems in between. ${D.site.schedule==="manual"?"Each issue covers one Monday-to-Sunday week.":`It is built every Monday in ${D.site.timezone.split("/").pop().replace(/_/g," ")} and covers the previous Monday to Sunday.`}`;
 $("howPick").textContent=`The best ${D.curation.papers} are sorted into ${words[SECS.length]?.toLowerCase()||SECS.length} sections, with ${words[D.curation.highlights]?.toLowerCase()||D.curation.highlights} promoted as highlights.`;
 $("aboutName").textContent=D.about.name;$("aboutRole").textContent=D.about.role;$("aboutBio").textContent=D.about.bio;
 $("links").innerHTML=D.about.links.filter(l=>l.url).map(l=>{const u=/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(l.url)?"mailto:"+l.url:l.url;
@@ -466,7 +466,7 @@ apply();
 const mini=list=>`<svg viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="276" fill="#0b0f14" stroke="currentColor" stroke-opacity=".25" stroke-width="10"/>${list.map(o=>`<path d="${blob(o)}" fill="${COL[o.topic]||"#64d2ff"}"/>`).join("")}</svg>`;
 const plates=D.archive.map(a=>{const lay=layoutFor(a.week,a.cols.map(([t,b])=>({topic:t,big:!!b}))),here=a.week===iss.issue&&!preview;
   return `<a class="plate${here?" here":""}" href="${root}issues/${esc(a.week)}/">${mini(lay)}<div><b>${esc(a.week)}</b><small>${esc(shortRange(a.start,a.end))}, ${a.n} papers${here?", this issue":""}</small></div></a>`});
-if(D.next&&!D.archive.some(a=>a.week===D.next.week))plates.unshift(`<div class="plate soon">${mini([])}<div><b>${esc(D.next.week)}</b><small>${esc(shortRange(D.next.start,D.next.end))}, builds ${esc(day(D.next.builds,{weekday:"long",day:"numeric",month:"short"}))}</small></div></div>`);
+if(D.next&&D.site.schedule!=="manual"&&!D.archive.some(a=>a.week===D.next.week))plates.unshift(`<div class="plate soon">${mini([])}<div><b>${esc(D.next.week)}</b><small>${esc(shortRange(D.next.start,D.next.end))}, builds ${esc(day(D.next.builds,{weekday:"long",day:"numeric",month:"short"}))}</small></div></div>`);
 $("plates").innerHTML=plates.join("");
 
 /* Reading progress along the bottom of the navigation bar */
