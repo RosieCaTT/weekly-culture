@@ -24,12 +24,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      week: ${{ steps.pub.outputs.week }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -60,15 +59,25 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deploy
         uses: actions/deploy-pages@v4
 
       - name: Close the review
-        if: steps.pub.outputs.week != ''
+        if: needs.build.outputs.week != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          WEEK: ${{ steps.pub.outputs.week }}
+          GH_REPO: ${{ github.repository }}
+          WEEK: ${{ needs.build.outputs.week }}
           URL: ${{ steps.deploy.outputs.page_url }}
         run: |
           for n in $(gh issue list --state open --search "Review $WEEK in:title" --json number --jq '.[].number'); do

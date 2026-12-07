@@ -22,12 +22,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  weekly:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      week: ${{ steps.plan.outputs.week }}
+      skip: ${{ steps.plan.outputs.skip }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -83,17 +83,29 @@ jobs:
         if: steps.plan.outputs.skip == 'false'
         with:
           path: docs
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.skip == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deploy
-        if: steps.plan.outputs.skip == 'false'
         uses: actions/deploy-pages@v4
 
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+
       - name: Ask for a review
-        if: steps.plan.outputs.skip == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
-          WEEK: ${{ steps.plan.outputs.week }}
+          WEEK: ${{ needs.build.outputs.week }}
           URL: ${{ steps.deploy.outputs.page_url }}
         run: |
-          python pipeline/review_issue.py "$WEEK" "$URL" > review.md
+          python3 pipeline/review_issue.py "$WEEK" "$URL" > review.md
           gh issue create --title "Review $WEEK" --body-file review.md
