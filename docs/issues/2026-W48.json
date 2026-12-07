@@ -272,10 +272,5 @@
    "m": "BGC Atlas now indexes more than 16 million predicted biosynthetic gene clusters from metagenomic assemblies, reconstructed genomes, single-cell genomes and isolates. Harmonised habitat metadata and broader taxonomic assignments let users ask where related clusters occur, then narrow searches by chemistry, organism, environment, geography or protein sequence.",
    "n": 25
   }
- ],
- "checks": {
-  "verified": 25,
-  "unchecked": 0,
-  "dropped": []
- }
+ ]
 }
