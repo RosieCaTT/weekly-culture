@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>The Weekly Culture 2026-W49</title>
+<style>
+/* VOICE  a launch page for one week of science: luminous, exact, calm to read
+   IDEA   the agar plate: every paper is a colony, coloured by its section
+   PICTURE a glowing petri dish of this week's papers, with motile cells swimming across it
+   COLOUR black field with fluorophore colours; light reading sections keep them as accents
+   TYPE   SF system stack throughout; mono only for the sequence ticker
+   LAYOUT centred title over the dish; dark highlights and radar; light sections; one column on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5f7,#000);--surface:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);
+--muted:light-dark(#6e6e73,#98989d);--line:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.12));
+--accent:light-dark(#0071e3,#2997ff);--n2:#161618;--nl:rgba(255,255,255,.11);--ni:#f5f5f7;--nm:#a1a1a6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:118px}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased;
+font:17px/1.52 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-weight:600;letter-spacing:-.022em;line-height:1.08;margin:0}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.night{background:#000;color:var(--ni);color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="secStyle"></style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(22,22,23,.8);backdrop-filter:saturate(180%) blur(20px);
+-webkit-backdrop-filter:saturate(180%) blur(20px);color-scheme:dark}
+nav .wrap{display:flex;align-items:center;gap:22px;height:48px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav b a{font-size:15px;font-weight:600;color:#fff;letter-spacing:-.01em}
+nav b{flex:none}
+nav a{color:#d2d2d7;font-size:12.5px;flex:none}
+nav a:hover{color:#fff;text-decoration:none}
+#prog{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);
+background:linear-gradient(90deg,#30d158,#ffd60a,#ff9f0a,#bf5af2,#ff375f,#64d2ff)}
+.pv{background:#ffd60a;color:#1d1d1f;font-size:14px;text-align:center;padding:10px 16px;line-height:1.4}
+.pv b{font-weight:600}
+.older{background:#1d1d1f;color:#d2d2d7;font-size:14px;text-align:center;padding:9px 16px}
+.older a{color:#64d2ff}
+</style>
+<nav><div class="wrap" id="navlinks"></div><i id="prog"></i></nav>
+<div class="pv" id="pv" hidden></div>
+<div class="older" id="older" hidden></div>
+
+<style>
+header{padding:clamp(48px,7vw,92px) 0 0;text-align:center;overflow:hidden}
+header h1{font-size:clamp(42px,7.8vw,86px);letter-spacing:-.035em;line-height:1.02}
+header .sub{font-size:clamp(18px,2.3vw,25px);color:var(--nm);margin:16px auto 0;max-width:24em;line-height:1.3;letter-spacing:-.012em}
+header .when{margin:16px 0 0;font-size:14px;color:#86868b}
+.dish{position:relative;width:min(600px,92vw,64svh);aspect-ratio:1;margin:clamp(24px,4vw,40px) auto 0}
+.dish canvas,.dish svg{position:absolute;inset:0;width:100%;height:100%}
+.col{cursor:pointer;transform-box:fill-box;transform-origin:center;animation:grow 1.5s cubic-bezier(.2,.8,.2,1) both}
+.col .halo{opacity:.5;transition:opacity .3s}
+.col:hover .halo,.col:focus-visible .halo{opacity:1}
+.col:focus-visible{outline:none}
+@keyframes grow{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.sheen{transform-box:view-box;transform-origin:50% 50%;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tip{position:absolute;z-index:3;pointer-events:none;max-width:270px;background:rgba(28,28,30,.94);border:1px solid var(--nl);
+border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.35;text-align:left;color:var(--ni);opacity:0;
+transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip.on{opacity:1;transform:none}
+.tip small{display:block;color:var(--c);font-size:11.5px;font-weight:600;margin-bottom:3px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:22px auto 0;max-width:780px;font-size:13px;color:var(--nm);padding-inline:16px}
+.legend span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.legend i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:640px;margin:32px auto 0;gap:6px;padding-inline:12px}
+.stats b{display:block;font-size:clamp(28px,4.6vw,46px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}
+.stats small{display:block;font-size:13px;color:var(--nm);margin-top:2px}
+.ticker{margin-top:clamp(36px,5vw,58px);border-block:1px solid var(--nl);overflow:hidden;padding:13px 0;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ticker div{display:flex;width:max-content;animation:tick 110s linear infinite;font:12.5px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.3em;white-space:nowrap}
+.ticker p{margin:0;padding-right:.3em}
+.ticker span{opacity:.42}.ticker .pr{opacity:1}
+@keyframes tick{to{transform:translateX(-50%)}}
+.bA{color:#30d158}.bC{color:#64d2ff}.bG{color:#ffd60a}.bT{color:#ff375f}.bN{color:#fff}
+</style>
+<header class="night">
+<div class="wrap">
+<h1 id="name"></h1>
+<p class="sub" id="subtitle"></p>
+<p class="when" id="when"></p>
+</div>
+<div class="dish" id="dish">
+<svg id="base" viewBox="0 0 600 600" aria-hidden="true"></svg>
+<canvas id="swim" aria-hidden="true"></canvas>
+<svg id="plate" viewBox="0 0 600 600" role="group" aria-label="This week's papers as colonies on an agar plate, coloured by section"></svg>
+<div class="tip" id="tip"></div>
+</div>
+<div class="legend" id="legend"></div>
+<div class="stats" id="stats"></div>
+<div class="ticker" aria-hidden="true"><div id="seq"></div></div>
+</header>
+
+<style>
+#week{padding:clamp(56px,7vw,96px) 0 clamp(48px,6vw,80px)}
+.sech{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 30px}
+.sech h2{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.03em}
+.sech p{margin:0;color:var(--nm);max-width:34em;font-size:16px}
+.hl{display:grid;gap:16px;margin-top:34px}
+@media(min-width:820px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}.hl .card:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr}}
+.card{position:relative;background:var(--n2);border-radius:24px;overflow:hidden;border:1px solid var(--nl);display:flex;flex-direction:column;
+transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent),0 20px 60px -14px color-mix(in srgb,var(--c) 45%,transparent)}
+.img{position:relative;background:#05070a;overflow:hidden}
+.img svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .img svg,.row:hover .img svg{transform:scale(1.06)}
+.card .img{aspect-ratio:16/9}
+.hl .card:first-child .img{aspect-ratio:auto;min-height:300px}
+.card .txt{padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:10px;flex:1}
+.kick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px}
+.kick .sec{color:var(--cd);font-weight:600}
+.night .kick .sec{color:var(--c)}
+.kick .src{color:var(--muted)}
+.night .kick .src{color:var(--nm)}
+.pill{border:1px solid currentColor;border-radius:999px;padding:0 8px;font-size:11px;line-height:1.7;color:var(--muted)}
+.night .pill{color:var(--nm)}
+.pill.radar{background:var(--ink);color:var(--bg);border-color:transparent;font-weight:600}
+.night .pill.radar{background:#fff;color:#000}
+.num{display:inline-grid;place-items:center;min-width:28px;height:24px;padding:0 7px;border-radius:8px;background:#ffd60a;color:#1d1d1f;font-weight:700;font-size:13px}
+.card h3{font-size:clamp(19px,2vw,23px);line-height:1.2;color:#fff}
+.hl .card:first-child h3{font-size:clamp(23px,2.8vw,31px)}
+.card p{margin:0;font-size:15.5px;line-height:1.5;color:#c7c7cc}
+.card .why{border-top:1px solid var(--nl);padding-top:12px;color:#e5e5ea;font-size:15px}
+.card .why b{color:var(--c);font-weight:600}
+.more{margin-top:auto;font-size:14.5px;color:var(--cd)}
+.night .more{color:var(--c)}
+.note{margin:20px 0 0;font-size:12.5px;color:#86868b}
+</style>
+<section id="week" class="night"><div class="wrap">
+<div class="sech"><h2>This week</h2><p id="hlText"></p></div>
+<div class="hl" id="hl"></div>
+<p class="note">Specimen images are generated from each paper's DOI. They are illustrations, not figures from the papers.</p>
+</div></section>
+
+<style>
+#radar{padding:clamp(48px,6vw,80px) 0;border-top:1px solid var(--nl);position:relative;overflow:hidden}
+#radar .wrap{display:grid;gap:26px;align-items:center;position:relative}
+@media(min-width:820px){#radar .wrap{grid-template-columns:1fr 1.1fr;gap:48px}}
+#radar h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em}
+#radar p{color:var(--nm);margin:10px 0 0;max-width:30em;font-size:16px}
+.sweep{position:absolute;right:-250px;top:50%;width:440px;height:440px;margin-top:-220px;border-radius:50%;pointer-events:none;
+background:repeating-radial-gradient(circle,rgba(255,255,255,.07) 0 1px,transparent 1px 64px)}
+.sweep::after{content:"";position:absolute;inset:0;border-radius:50%;
+background:conic-gradient(from 0deg,rgba(100,210,255,.32),rgba(100,210,255,0) 22%,transparent);animation:spin 6s linear infinite}
+@media(max-width:1180px){.sweep{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{appearance:none;font:inherit;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px 8px 16px;border-radius:999px;
+border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:15px;cursor:pointer;transition:background .2s,border-color .2s}
+.chip:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.35)}
+.chip b{min-width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:#fff;color:#000;font-size:13px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:#fff;color:#000}.chip[aria-pressed=true] b{background:#000;color:#fff}
+.chip:disabled{opacity:.4;cursor:default}.chip:disabled b{background:rgba(255,255,255,.3)}
+</style>
+<section id="radar" class="night"><div class="sweep" aria-hidden="true"></div><div class="wrap">
+<div><h2>On the radar</h2><p id="radarText"></p></div>
+<div class="chips" id="chips"></div>
+</div></section>
+
+<style>
+.controls{position:sticky;top:48px;z-index:15;background:light-dark(rgba(245,245,247,.82),rgba(0,0,0,.8));
+backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.controls .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding-block:10px}
+.seg{display:inline-flex;background:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.1));border-radius:10px;padding:2px}
+.seg button,#clear{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:13.5px;padding:6px 14px;border-radius:8px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+#clear{color:var(--accent);padding-inline:6px}
+#count{font-size:13px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+.topic{padding:clamp(40px,6vw,72px) 0 clamp(20px,3vw,32px)}
+.band{display:grid;gap:12px 24px;align-items:center;border-radius:28px;padding:clamp(22px,3vw,34px);overflow:hidden;
+background:linear-gradient(115deg,color-mix(in srgb,var(--c) 26%,var(--surface)),color-mix(in srgb,var(--c) 5%,var(--surface)) 72%)}
+@media(min-width:760px){.band{grid-template-columns:minmax(0,1fr) 320px}}
+.band h2{font-size:clamp(28px,3.8vw,42px);letter-spacing:-.028em}
+.band p{margin:8px 0 0;color:light-dark(#424245,#c7c7cc);font-size:16px;max-width:30em}
+.band .n{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--cd)}
+.art{height:150px;position:relative;color:var(--ink)}
+.art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rows{display:grid;gap:14px;margin-top:18px}
+.row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;background:var(--surface);border-radius:20px;padding:14px;border:1px solid var(--line);
+transition:box-shadow .3s,transform .3s}
+.row:hover{transform:translateY(-2px);box-shadow:0 14px 36px -16px color-mix(in srgb,var(--c) 65%,transparent)}
+@media(min-width:760px){.row{grid-template-columns:190px minmax(0,1fr);padding:18px;gap:26px}}
+.row .img{border-radius:13px;aspect-ratio:4/3;align-self:start}
+.row h3{font-size:18px;line-height:1.28;letter-spacing:-.012em;margin-top:6px}
+.row p{margin:6px 0 0;font-size:15.5px;line-height:1.5;color:light-dark(#3a3a3c,#d1d1d6)}
+.row .more{display:inline-block;margin-top:8px}
+#none{padding:40px 0;color:var(--muted);text-align:center}
+.bob{animation:bob 4.2s ease-in-out infinite}
+.rise{animation:rise 3.8s ease-in infinite}
+.slide{transform-box:fill-box;animation:slide 9s linear infinite}
+.scan{animation:scan 5s ease-in-out infinite alternate}
+.flow{animation:flow 1.4s linear infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes scan{to{transform:translateX(262px)}}
+@keyframes flow{to{stroke-dashoffset:-32}}
+</style>
+<div class="controls" id="controls"><div class="wrap">
+<div class="seg" role="group" aria-label="Source"><button id="k-all" aria-pressed="true">All</button><button id="k-journal" aria-pressed="false">Journals</button><button id="k-preprint" aria-pressed="false">Preprints</button></div>
+<div class="seg" role="group" aria-label="Radar"><button id="k-radar" aria-pressed="false">Radar only</button></div>
+<button id="clear" hidden>Clear filters</button>
+<span id="count"></span>
+</div></div>
+<div id="sections"></div>
+<p id="none" hidden>No papers match these filters this week.</p>
+
+<style>
+#archive{padding:clamp(48px,6vw,80px) 0;border-top:1px solid var(--line)}
+#archive h2,#about h2{font-size:clamp(28px,3.8vw,42px);letter-spacing:-.028em}
+#archive .lede{color:var(--muted);margin:10px 0 0;font-size:16px}
+.plates{display:grid;gap:14px;margin-top:26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.plate{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;color:var(--ink)}
+a.plate:hover{text-decoration:none;box-shadow:0 10px 30px -14px rgba(0,0,0,.35)}
+.plate.here{border-color:var(--accent)}
+.plate svg{width:84px;height:84px;flex:none}
+.plate b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.plate small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.plate.soon{opacity:.62}
+#about{padding:clamp(48px,6vw,80px) 0;border-top:1px solid var(--line)}
+#about .cols{display:grid;gap:30px;margin-top:26px}
+@media(min-width:760px){#about .cols{grid-template-columns:1.25fr 1fr;gap:56px}}
+#about h3{font-size:17px;margin-bottom:8px}
+#about p,#about li{color:light-dark(#3a3a3c,#d1d1d6);font-size:15.5px}
+#about p{margin:0 0 16px}#about ul{margin:0 0 16px;padding-left:20px}#about li{margin-bottom:5px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:14px}
+.links a:hover{text-decoration:none;border-color:var(--accent)}
+footer{background:#000;color:#86868b;font-size:12.5px;padding-block:30px;color-scheme:dark}
+footer p{margin:0 0 7px;max-width:60em}
+</style>
+<section id="archive"><div class="wrap">
+<h2>Archive</h2>
+<p class="lede">One plate per week. Earlier issues stay exactly as they were published.</p>
+<div class="plates" id="plates"></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+<h2>About</h2>
+<div class="cols">
+<div>
+<h3>What this is</h3>
+<p id="aboutSite"></p>
+<h3>How a week is built</h3>
+<ul>
+<li>New preprints come from bioRxiv across the relevant categories.</li>
+<li>Newly indexed papers come from PubMed, by journal and by topic.</li>
+<li>Clinical and host-infection work is filtered out, and anything already covered is skipped.</li>
+<li id="howPick"></li>
+<li>Every DOI is checked against its Crossref record, and each issue is reviewed by hand before it goes live.</li>
+</ul>
+</div>
+<div>
+<h3 id="aboutName"></h3>
+<p id="aboutRole"></p>
+<p id="aboutBio"></p>
+<div class="links" id="links"></div>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<p>Summaries are written with AI assistance from each paper's abstract and have not been checked against the full text.
+Follow the link to the original before citing anything here. Preprints are labelled and have not been peer reviewed.</p>
+<p>Specimen images and the culture plate are generated from the issue's data. Sources: bioRxiv and PubMed. Not affiliated with any publisher.</p>
+</div></footer>
+
+<script type="application/json" id="data">
+{"site":{"name":"The Weekly Culture","subtitle":"Curated advances in bioinformatics and microbial ecology","timezone":"Australia/Brisbane"},"about":{"name":"Rory Chao","role":"PhD researcher in microbial ecology, The University of Queensland, Brisbane","bio":"Working on integrated metagenomics and metatranscriptomics of anaerobic digestion systems, with a focus on Bathyarchaeia and the anaerobic degradation of aromatic compounds.","links":[{"label":"ORCID","url":""},{"label":"Google Scholar","url":""},{"label":"GitHub","url":""},{"label":"Email","url":""}]},"sections":[{"id":"communities","name":"Communities & ecosystems","short":"Communities","description":"Who lives where, and why: assembly, biogeography and habitats."},{"id":"biogeo","name":"Biogeochemistry","short":"Biogeochemistry","description":"Microbes moving elements: methane, nitrogen, metals and carbon."},{"id":"engineered","name":"Engineered systems","short":"Engineered","description":"Digesters, reactors and treatment plants, from mechanism to full scale."},{"id":"genomes","name":"Genomes & new lineages","short":"Genomes","description":"New branches, odd biology and genomes from the uncultured majority."},{"id":"viruses","name":"Viruses & mobile DNA","short":"Viruses","description":"Phages, plasmids and the defences raised against them."},{"id":"methods","name":"Methods & tools","short":"Methods","description":"New software, database releases and benchmarks."}],"radar":["Anaerobic digestion","Syntrophy","Metatranscriptomics","Lignin & aromatics","Bathyarchaeia"],"curation":{"model":"claude-sonnet-5-5","papers":25,"highlights":5,"max_tokens":12000},"issue":{"issue":"2026-W49","window_start":"2026-11-30","window_end":"2026-12-06","counts":{"scanned":996,"candidates":268,"selected":25},"items":[{"s":"highlights","k":"journal","v":"Nature","doi":"10.1038/s41586-026-11359-w","t":"Stable microbial states in an unstable Arctic landscape","m":"Seven years of multi-omics across three habitats of a thawing permafrost peatland found no gradual drift in any habitat's microbiome under warming. Habitat-specific dispersal and functional redundancy among versatile carbon generalists appear to hold each community in place.","c":"communities","w":"Permafrost carbon feedbacks are usually modelled as a smooth microbial response to warming. This argues the interesting action is at abrupt habitat transitions instead.","n":1},{"s":"highlights","k":"journal","v":"Nature","doi":"10.1038/s41586-026-11358-x","t":"Fungal-bacterial cooperation secures plant growth under nitrogen limitation","m":"The root endophyte Colletotrichum tofieldiae passes nitrogen to its host through a fungal nitrate-assimilation regulator while the plant's own nitrate transporters take up more as well. Its hyphae also ferry a growth-promoting Paraburkholderia, and each partner limits the other's colonisation.","c":"communities","w":"A worked example of a three-way symbiosis where the reciprocal restraint, not just the nutrient transfer, is what keeps the partnership stable.","n":2},{"s":"highlights","k":"preprint","v":"bioRxiv","doi":"10.64898/2026.11.30.770408","t":"Fastest known bacterium powers emergent collective motility with internal respiratory membranes","m":"A cultivated sulfur oxidiser, Candidatus Thiovulum citatum ST-3, averages 1.2 mm per second, which is roughly twenty times the usual bacterial swimming speed. Despite a 2 Mbp genome it builds internal membranes bearing ATP synthase that expand its respiratory surface about fivefold, and populations self-organise into structures that reshape the local oxic-anoxic interface.","c":"biogeo","w":"Cells that rearrange their own redox boundary are a reminder that microscale gradients are partly biологically built, not just imposed.","n":3},{"s":"highlights","k":"journal","v":"Cell","doi":"10.1016/j.cell.2026.11.001","t":"Systematic discovery of TIR-based immune signaling systems in bacteria","m":"A scan of bacterial defence islands turned up Thoeris systems with about thirty predicted effectors, fifteen of which were verified to defend against phage. Some generate the same signalling molecules that carry plant and human innate immune signals, and such systems sit in at least 8% of bacterial genomes.","c":"viruses","w":"Defence-island mining keeps yielding signalling chemistry shared across the tree of life, and the effector repertoire is far wider than the known systems suggested.","n":4},{"s":"highlights","k":"preprint","v":"bioRxiv","doi":"10.64898/2026.12.01.769425","t":"Reassignment of the Arginine Codon CGA to a Translation Stop Coupled to Concerted aRF1 Remodeling and Conserved Internal R123 Selection in Cultured Thermoacidophilic Archaea (Tardisphaera)","m":"Across all high-quality genomes of the archaeal family Tardisphaeraceae, including two cultured type strains, CGA appears to work as a fourth stop codon alongside the canonical three. Every genome rebuilds all three stop-recognition loops of release factor aRF1, and a weakened arginine tRNA is retained rather than lost.","c":"genomes","w":"Sense-to-stop reassignment was thought to be confined to organelles. A cultured archaeal model makes the mechanism testable rather than inferred from metagenomes.","n":5},{"s":"communities","k":"journal","v":"ISME Communications","doi":"10.1093/ismeco/ycag333","t":"Core bacterial genomic traits and niche breadth: community-level relationships driven by soil gradients, absent at the taxon level","m":"In a national soil survey, genome size, coding density and rRNA copy number failed to separate generalist from specialist taxa at the level of individual sequence variants. The trait-niche relationship appeared only in community-weighted means, and null models traced most of it to lineage turnover along the pH gradient.","n":6},{"s":"communities","k":"journal","v":"The ISME Journal","doi":"10.1093/ismejo/wrag301","t":"In high-latitude soda lakes, alkaliphilic cyanobacteria thrive during winter","m":"Freezing concentrates alkalinity in a Canadian soda lake, yet cyanobacterial transcriptional activity peaked in winter and both ice and brine turned visibly green. Laboratory work on one isolate showed falling light and shortening days triggering changes to glycogen storage, cell wall and membrane, and the same genes mattered in the lake.","n":7},{"s":"communities","k":"journal","v":"Molecular Ecology","doi":"10.1111/mec.70695","t":"Divergent Drivers of Soil Microbial Functional Potential and Expression Revealed by DNA- and RNA-Based Meta-Omics","m":"Paired soil metagenomes and metatranscriptomes from 21 restoration sites overlapped 97% taxonomically but only 31% functionally, with weak correlation in relative abundances. Soil temperature explained DNA-based functional dissimilarity while moisture explained the RNA-based pattern.","kw":["Metatranscriptomics"],"n":8},{"s":"biogeo","k":"journal","v":"ISME Communications","doi":"10.1093/ismeco/ycag316","t":"Manganese-dependent ammonium oxidation associated with sulfur redox cycling in lake sediments","m":"Lake sediment incubations point to a two-step relay in which ammonium reduces sulfate to sulfide and manganese oxide then oxidises that sulfide. A novel Desulfobulbales lineage carries genes for both manganese reduction and sulfide oxidation, making anammox less exclusively a nitrite-dependent process.","n":9},{"s":"biogeo","k":"journal","v":"Environmental Science & Technology","doi":"10.1021/acs.est.5c18567","t":"A Chain of Multiple Cryptic N-Fe-Mn-CH4 Redox Couplings in Methanogenic Lake Sediments","m":"In sulfate-poor methanogenic sediments, labelled ammonium produced nitrite and dinitrogen, implying anaerobic ammonium oxidation coupled to metal reduction. Nitrite was consumed again by iron oxidation, with some of that iron supplied by iron-dependent methane oxidation, and NC10 bacteria may support aerobic methanotrophy without external oxygen.","n":10},{"s":"biogeo","k":"journal","v":"Environmental Science & Technology","doi":"10.1021/acs.est.6c09462","t":"Distinct Methane-Cycling Pathways Drive Variable Surface Flux in Freshwater Wetlands","m":"Genome-resolved metatranscriptomes from six prairie wetlands matched to porewater chemistry and chamber fluxes show equivalent methane production arising through different methanogenic pathways. Production was a poor predictor of emission; site-specific controls on methanotrophy set the flux.","kw":["Metatranscriptomics"],"n":11},{"s":"biogeo","k":"journal","v":"Environmental Science & Technology","doi":"10.1021/acs.est.6c08145","t":"Physiological Adaptation of Comammox Nitrospira to Acidic pH Suppresses N2O Production","m":"Cultures of a complete ammonia oxidiser held at pH 6.5, 7.5 and 8.5 kept nitrifying under mild acidification but grew far less, and both N2O yield and hydroxylamine release fell. Isotopomer signatures kept hydroxylamine chemistry as the dominant N2O source, which is the opposite of the response reported for canonical ammonia oxidisers.","n":12},{"s":"engineered","k":"journal","v":"Bioresource Technology","doi":"10.1016/j.biortech.2026.136369","t":"Coprothermobacter - Methanothermobacter consortium restores methanogenesis in an ammonium-inhibited anaerobic digester","m":"A two-member inoculum brought a thermophilic digester back to 87.7% of its pre-shock methane performance under ammonium stress and held for a further fifty days. The authors attribute the recovery to hydrogen consumption easing VFA oxidation thermodynamics, with Methanothermobacter and Syntrophaceticus enriching in turn.","kw":["Anaerobic digestion","Syntrophy"],"n":13},{"s":"engineered","k":"preprint","v":"bioRxiv","doi":"10.64898/2026.11.27.769773","t":"Electroactive Pathway Activation by Zero-Valent Iron Promotes Syntrophic Acetate Oxidation and DIET in Low-Temperature Anaerobic Digestion","m":"Paired metagenomics and metatranscriptomics with a silica-coated iron control found syntrophic acetate oxidation transcripts enriched specifically on conductive particle surfaces. Multiheme c-type cytochromes and cytochrome biogenesis were up-regulated alongside them, and co-occurred within the same genomes.","kw":["Anaerobic digestion","Syntrophy","Metatranscriptomics"],"n":14},{"s":"engineered","k":"journal","v":"Water Research","doi":"10.1016/j.watres.2026.127420","t":"Energy conservation networks in anaerobic methanogenesis: From electron transfer mechanisms to system-level coupling","m":"A review that treats digester instability as a bioenergetic problem and puts reverse electron transport, direct interspecies electron transfer and electron bifurcation into one framework. It separates molecular proton-coupled electron transfer from whether extracellular electron delivery, proton supply and membrane gradients are compatible at system level.","kw":["Anaerobic digestion","Syntrophy"],"n":15},{"s":"engineered","k":"journal","v":"Bioresource Technology","doi":"10.1016/j.biortech.2026.136417","t":"Combined application of White-Rot fungi inoculation and intermittent Micro-Aeration: A Novel strategy for enhancing Methane production from recalcitrant substrates","m":"Straw digestion gained 13.3-21.1% methane over an inactivated-fungi control, with a synergy factor near 1.7 between the fungi and the aeration. Redox oscillation driving hydroxyl radical formation and lignin-degrading enzyme activity is offered as the mechanism, supported by digestate carbon chemistry.","kw":["Anaerobic digestion","Lignin & aromatics"],"n":16},{"s":"genomes","k":"journal","v":"ISME Communications","doi":"10.1093/ismeco/ycag317","t":"The novel, widespread sponge-associated phylum Spongivicinota shows metabolic complementarity to its sister phylum Latescibacterota","m":"Seventeen genomes from deep-sea sponges resolve a globally distributed clade that had collected several placeholder names into a proposed phylum. Reconstruction with transcriptomic support points to complex peptide degradation and enhanced B12 and iron uptake, with several vitamins apparently obtained across phyla.","n":17},{"s":"genomes","k":"preprint","v":"bioRxiv","doi":"10.64898/2026.12.01.770337","t":"Molecular interrogation of Patescibacteria reveals an unprecedented transcriptional regulator that underpins the epibiotic life cycle","m":"Separating host-seeking from host-feeding cells shows quiescent seekers holding on to the machinery they need to switch, and the switch itself unfolding in waves of linked genes. A phylum-restricted regulator competes with the housekeeping sigma factor at the promoter, and one of its targets is an adhesin that binds permissive hosts.","n":18},{"s":"genomes","k":"preprint","v":"bioRxiv","doi":"10.64898/2026.12.02.770904","t":"Phylogenetically diverse fungi harbor plant- and algal-derived plastids","m":"Plastid 16S sequences turned up in hundreds of fungal cultures screened for bacterial associates, and imaging placed plastids inside Trichoderma and Mortierella cells. Screens of more than 75,000 public fungal datasets found about a thousand matches, and uptake of isolated chloroplasts was reproduced in culture.","n":19},{"s":"viruses","k":"preprint","v":"bioRxiv","doi":"10.64898/2026.11.29.770030","t":"Post-fire soil viral communities follow trait-based recovery trajectories with consequences for nitrogen cycling","m":"Burned chaparral soils tracked for 17 weeks show DNA viral richness recovering in five to seven weeks depending on fire intensity, led by phages of fire-tolerant hosts. RNA viromes destabilised in step with fungal mortality rather than heat itself, and viruses of nitrifier and denitrifier guilds followed opposite trajectories.","n":20},{"s":"viruses","k":"preprint","v":"bioRxiv","doi":"10.64898/2026.12.03.770804","t":"High and variable costs of immunity against plasmids drive a sparse distribution of defence systems in bacteria","m":"In Escherichia coli, restriction-modification systems blocked plasmids from establishing entry exclusion, leaving cells to die of unregulated conjugative mating. The cost varied enormously between plasmid-defence pairings, and a model built on it reproduced how rare and patchily distributed defence systems are in genomes.","n":21},{"s":"viruses","k":"preprint","v":"bioRxiv","doi":"10.64898/2026.11.26.769424","t":"Niche Overlap Determines Phage Predation Impact on Bacterial Diversity","m":"Passaging synthetic Bifidobacterium communities on simple or complex carbon with and without phage gave kill-the-winner diversification in the simple case and stable coexistence with little diversity change in the complex one. A model confirms niche overlap alone is enough to flip the outcome.","n":22},{"s":"methods","k":"journal","v":"Nucleic Acids Research","doi":"10.1093/nar/gkag1262","t":"MEGARes 4.0 and AMR++ 4.0: expanded, flexible resources for comprehensive resistome characterization in high-throughput analysis of metagenomic data","m":"The database grows to 11,506 resistance gene accessions, about 32% more than version 3, with explicit sequence-cluster identifiers and cross-database accession mapping. The pipeline adds configurable coverage filters, read-level deduplication and a module for variation within resistance genes.","n":23},{"s":"methods","k":"journal","v":"Bioinformatics (Oxford, England)","doi":"10.1093/bioinformatics/btag870","t":"MetaTracer: an alignment-based framework for high-resolution taxonomic and functional assignment of bacterial metatranscriptomic reads","m":"MetaTracer assigns metatranscriptomic reads to both taxa and expressed genes in one nucleotide-level pass, keeping species resolution that k-mer and protein-based routes tend to lose. Retained alignment coordinates let expression be attributed to particular organisms.","kw":["Metatranscriptomics"],"n":24},{"s":"methods","k":"journal","v":"Bioinformatics (Oxford, England)","doi":"10.1093/bioinformatics/btag901","t":"REMAG: recovery of eukaryotic genomes from metagenomic data using non-contrastive self-supervised learning","m":"REMAG targets the eukaryotic gap in binning: a fine-tuned genomic foundation model filters eukaryotic contigs, then a Siamese network combines composition and differential coverage before clustering under eukaryotic single-copy gene constraints. It recovered more near-complete eukaryotic genomes than existing tools on simulated and real long-read data.","n":25}]},"archive":[{"week":"2026-W49","start":"2026-11-30","end":"2026-12-06","n":25,"cols":[["communities",1],["communities",1],["biogeo",1],["viruses",1],["genomes",1],["communities",0],["communities",0],["communities",0],["biogeo",0],["biogeo",0],["biogeo",0],["biogeo",0],["engineered",0],["engineered",0],["engineered",0],["engineered",0],["genomes",0],["genomes",0],["genomes",0],["viruses",0],["viruses",0],["viruses",0],["methods",0],["methods",0],["methods",0]]}],"root":"../../","kind":"archive","next":{"week":"2026-W50","start":"2026-12-07","end":"2026-12-13","builds":"2026-12-14"}}
+</script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const D=JSON.parse($("data").textContent);
+const iss=D.issue,items=iss.items,root=D.root,preview=D.kind==="preview";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Sections and their colours, in configured order */
+const PAL=["#30d158","#ffd60a","#ff9f0a","#bf5af2","#ff375f","#64d2ff","#5e5ce6","#ff6482"];
+const DEEP=["#1d7a35","#876800","#b04a00","#8a3db3","#c1123c","#0a6a94","#3634a3","#b0194f"];
+const SECS=D.sections,ORDER=SECS.map(s=>s.id),SEC={},COL={};
+SECS.forEach((s,i)=>{SEC[s.id]=s;COL[s.id]=PAL[i%PAL.length]});
+$("secStyle").textContent=SECS.map((s,i)=>`.c-${s.id}{--c:${PAL[i%8]};--cd:light-dark(${DEEP[i%8]},${PAL[i%8]})}`).join("");
+
+/* Seeded randomness, so every picture is the same on every visit */
+const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rng=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+items.forEach(it=>{it.id="p"+it.n;it.topic=it.s==="highlights"?it.c:it.s});
+const href=it=>"https://doi.org/"+it.doi.split("/").map(encodeURIComponent).join("/");
+const words=["No","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"];
+const day=(s,o)=>new Date(s+"T12:00:00").toLocaleDateString("en-GB",o);
+const range=(a,b)=>{const A=new Date(a+"T12:00:00"),B=new Date(b+"T12:00:00"),y=A.getFullYear()===B.getFullYear(),m=y&&A.getMonth()===B.getMonth();
+  return `${day(a,m?{day:"numeric"}:y?{day:"numeric",month:"long"}:{day:"numeric",month:"long",year:"numeric"})} – ${day(b,{day:"numeric",month:"long",year:"numeric"})}`};
+const shortRange=(a,b)=>`${day(a,{day:"numeric",month:"short"})} – ${day(b,{day:"numeric",month:"short"})}`;
+
+/* Page furniture from the settings */
+$("name").textContent=D.site.name;$("subtitle").textContent=D.site.subtitle;
+$("when").textContent=`${preview?"Preview of issue":"Issue"} ${iss.issue}, ${range(iss.window_start,iss.window_end)}`;
+$("navlinks").innerHTML=`<b><a href="${root}">${esc(D.site.name)}</a></b><a href="#week">This week</a><a href="#radar">Radar</a>`+
+  SECS.map(s=>`<a href="#${s.id}">${esc(s.short||s.name)}</a>`).join("")+`<a href="#archive">Archive</a><a href="#about">About</a>`;
+if(preview){$("pv").hidden=false;$("pv").innerHTML=`<b>Preview, not yet published.</b> The yellow numbers are what you type into the Publish form to drop a paper.`}
+if(D.kind==="archive"&&D.archive.length&&D.archive[0].week!==iss.issue){$("older").hidden=false;$("older").innerHTML=`This is an earlier issue. <a href="${root}">Read the latest</a>`}
+$("aboutSite").textContent=`A weekly culture of new work in bioinformatics and microbial ecology, with environmental microbiology and the engineered systems in between. It is built every Monday in ${D.site.timezone.split("/").pop().replace(/_/g," ")} and covers the previous Monday to Sunday.`;
+$("howPick").textContent=`The best ${D.curation.papers} are sorted into ${words[SECS.length]?.toLowerCase()||SECS.length} sections, with ${words[D.curation.highlights]?.toLowerCase()||D.curation.highlights} promoted as highlights.`;
+$("aboutName").textContent=D.about.name;$("aboutRole").textContent=D.about.role;$("aboutBio").textContent=D.about.bio;
+$("links").innerHTML=D.about.links.filter(l=>l.url).map(l=>{const u=/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(l.url)?"mailto:"+l.url:l.url;
+  return /^(https?:|mailto:)/.test(u)?`<a href="${esc(u)}">${esc(l.label)}</a>`:""}).join("");
+
+/* A two-channel 'fluorescence micrograph' for each paper */
+const specimen=(it,key)=>{
+  const r=rng(hash(it.doi)),c=COL[it.topic]||"#64d2ff",gid="g"+key,n=18+Math.floor(r()*22),rod=r();
+  let cells="",dna="";
+  for(let i=0,m=10+Math.floor(r()*14);i<m;i++)dna+=`<circle cx="${(r()*320).toFixed(1)}" cy="${(r()*200).toFixed(1)}" r="${(1.4+r()*2.2).toFixed(1)}" fill="#5e8bff" opacity="${(.3+r()*.45).toFixed(2)}"/>`;
+  for(let i=0;i<n;i++){
+    const x=r()*340-10,y=r()*220-10,o=(.45+r()*.55).toFixed(2);
+    if(r()<rod){const L=14+r()*22,W=5+r()*3,a=(r()*180).toFixed(0);
+      cells+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a})" opacity="${o}"><rect x="${(-L/2-5).toFixed(1)}" y="${(-W/2-5).toFixed(1)}" width="${(L+10).toFixed(1)}" height="${(W+10).toFixed(1)}" rx="${(W/2+5).toFixed(1)}" fill="${c}" opacity=".15"/><rect x="${(-L/2).toFixed(1)}" y="${(-W/2).toFixed(1)}" width="${L.toFixed(1)}" height="${W.toFixed(1)}" rx="${(W/2).toFixed(1)}" fill="${c}"/><rect x="${(-L/2+2).toFixed(1)}" y="-.8" width="${(L-4).toFixed(1)}" height="1.6" rx=".8" fill="#fff" opacity=".55"/></g>`;
+    }else{const R=3+r()*4;
+      cells+=`<g opacity="${o}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(R*2.1).toFixed(1)}" fill="${c}" opacity=".14"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${R.toFixed(1)}" fill="${c}"/><circle cx="${(x-R*.3).toFixed(1)}" cy="${(y-R*.3).toFixed(1)}" r="${(R*.35).toFixed(1)}" fill="#fff" opacity=".5"/></g>`;}
+  }
+  return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="${gid}" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="${c}" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect width="320" height="200" fill="#05070a"/><rect width="320" height="200" fill="url(#${gid})"/>${dna}${cells}<rect x="12" y="184" width="42" height="3" rx="1.5" fill="#fff" opacity=".8"/></svg>`;
+};
+
+/* Small animated drawings for the section bands */
+const ART={
+communities:c=>{const r=rng(11);let g="";for(let i=0;i<12;i++){const x=30+r()*240,y=24+r()*102,f=[c,"#64d2ff","#ffd60a"][i%3],d=(r()*4).toFixed(2);
+  g+=i%2?`<g class="bob" style="animation-delay:-${d}s"><rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="30" height="11" rx="5.5" fill="${f}" opacity=".9" transform="rotate(${(r()*180).toFixed(0)} ${(x+15).toFixed(0)} ${(y+5.5).toFixed(0)})"/></g>`
+  :`<g class="bob" style="animation-delay:-${d}s"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(6+r()*6).toFixed(1)}" fill="${f}" opacity=".85"/></g>`}
+  return `<svg viewBox="0 0 300 150">${g}</svg>`},
+biogeo:()=>{let g="";["#64d2ff","#30d158","#ffd60a","#ff9f0a","#bf5af2"].forEach((f,i)=>g+=`<rect y="${i*30}" width="300" height="30" fill="${f}" opacity="${(.34-i*.04).toFixed(2)}"/>`);
+  const r=rng(7);for(let i=0;i<10;i++)g+=`<circle class="rise" style="animation-delay:-${(r()*3.8).toFixed(2)}s" cx="${(20+r()*260).toFixed(0)}" cy="148" r="${(2+r()*3.5).toFixed(1)}" fill="none" stroke="currentColor" stroke-opacity=".8" stroke-width="1.3"/>`;
+  return `<svg viewBox="0 0 300 150"><defs><clipPath id="clipBio"><rect width="300" height="150" rx="18"/></clipPath></defs><g clip-path="url(#clipBio)">${g}</g></svg>`},
+engineered:c=>{const r=rng(5),tank="M95 40 Q150 10 205 40 V132 Q205 140 197 140 H103 Q95 140 95 132 Z";let b="";
+  for(let i=0;i<11;i++)b+=`<circle class="rise" style="animation-delay:-${(r()*3.8).toFixed(2)}s" cx="${(104+r()*92).toFixed(0)}" cy="140" r="${(2+r()*3.5).toFixed(1)}" fill="#fff" opacity=".85"/>`;
+  return `<svg viewBox="0 0 300 150"><defs><clipPath id="clipTank"><path d="${tank}"/></clipPath><linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".5"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>
+  <path d="M150 24 V8 H262" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/><path class="flow" d="M150 24 V8 H262" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="6 10" stroke-linecap="round"/>
+  <g clip-path="url(#clipTank)"><rect x="90" y="56" width="120" height="90" fill="url(#liq)"/>${b}</g><path d="${tank}" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2"/><circle cx="262" cy="8" r="5.5" fill="${c}"/></svg>`},
+genomes:c=>{let a="",b="",rungs="";const f=x=>Math.sin(x/150*2*Math.PI)*38;
+  for(let x=0;x<=600;x+=5){a+=(x?"L":"M")+x+" "+(75+f(x)).toFixed(1);b+=(x?"L":"M")+x+" "+(75-f(x)).toFixed(1)}
+  for(let x=0;x<600;x+=15)rungs+=`<line x1="${x}" y1="${(75+f(x)).toFixed(1)}" x2="${x}" y2="${(75-f(x)).toFixed(1)}" stroke="${["#30d158","#64d2ff","#ffd60a","#ff375f"][(x/15)%4]}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+  return `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><defs><clipPath id="clipHelix"><rect width="300" height="150"/></clipPath></defs><g clip-path="url(#clipHelix)"><g class="slide">${rungs}<path d="${a}" fill="none" stroke="${c}" stroke-width="4"/><path d="${b}" fill="none" stroke="${c}" stroke-width="4" opacity=".55"/></g></g></svg>`},
+viruses:c=>{const ph=(x,y,s,d)=>`<g class="bob" style="animation-delay:-${d}s"><g transform="translate(${x} ${y}) scale(${s})"><polygon points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11" fill="${c}" opacity=".92"/><polygon points="0,-12 10,-6 10,6 0,12 -10,6 -10,-6" fill="#fff" opacity=".28"/><rect x="-3" y="22" width="6" height="26" rx="2" fill="currentColor" opacity=".7"/><path d="M0 48 L-14 62 M0 48 L14 62 M0 48 L-6 64 M0 48 L6 64" stroke="currentColor" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>`;
+  return `<svg viewBox="0 0 300 150"><path d="M0 142 Q150 112 300 142" fill="none" stroke="${c}" stroke-opacity=".4" stroke-width="10"/>${ph(150,50,1,0)}${ph(66,40,.6,1.3)}${ph(236,32,.7,2.1)}<path class="flow" d="M150 114 V134" stroke="${c}" stroke-width="2" stroke-dasharray="3 5" fill="none"/></svg>`},
+methods:c=>{const r=rng(3),cs=["#30d158","#64d2ff","#ffd60a","#ff375f"];let g="";
+  for(let row=0;row<6;row++)for(let i=0;i<24;i++){if(r()<.12)continue;g+=`<rect x="${(12+i*11.5).toFixed(1)}" y="${14+row*21}" width="9" height="13" rx="2" fill="${cs[Math.floor(r()*4)]}" opacity="${(.35+r()*.5).toFixed(2)}"/>`}
+  return `<svg viewBox="0 0 300 150">${g}<rect class="scan" x="6" y="6" width="26" height="138" rx="6" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-opacity=".8"/></svg>`}};
+const art=s=>(ART[s]||ART.communities)(COL[s]);
+
+/* Culture plates: place colonies without overlap, highlights first and larger */
+const C=300,AGAR=232;
+const layoutFor=(seedText,list)=>{const r=rng(hash(seedText)),out=[];
+  const order=[...list].sort((a,b)=>(b.big?1:0)-(a.big?1:0));
+  for(const o of order){const r0=o.big?29+r()*6:15+r()*7;
+    for(let t=0;t<900;t++){const gap=Math.max(2,14-Math.floor(t/150)*3),a=r()*Math.PI*2,d=Math.sqrt(r())*(AGAR-r0),x=C+Math.cos(a)*d,y=C+Math.sin(a)*d;
+      if(out.every(p=>Math.hypot(p.x-x,p.y-y)>p.r+r0+gap)){out.push({...o,x,y,r:r0,ph:[r()*6.28,r()*6.28,r()*6.28]});break}}}
+  return out};
+const blob=o=>{let d="";for(let k=0;k<=40;k++){const a=k/40*Math.PI*2,rr=o.r*(1+.07*Math.sin(3*a+o.ph[0])+.05*Math.sin(5*a+o.ph[1])+.03*Math.sin(9*a+o.ph[2]));
+  d+=(k?"L":"M")+(o.x+Math.cos(a)*rr).toFixed(1)+" "+(o.y+Math.sin(a)*rr).toFixed(1)}return d+"Z"};
+const arc=(r,a1,a2)=>{const p=a=>[(C+r*Math.cos(a*Math.PI/180)).toFixed(1),(C+r*Math.sin(a*Math.PI/180)).toFixed(1)].join(" ");return `M${p(a1)} A${r} ${r} 0 0 1 ${p(a2)}`};
+const layout=layoutFor(iss.issue,items.map(it=>({it,topic:it.topic,big:it.s==="highlights"})));
+$("base").innerHTML=`<defs><radialGradient id="agar" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#16202b"/><stop offset="1" stop-color="#06080c"/></radialGradient></defs>
+<circle cx="300" cy="300" r="292" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="12"/>
+<circle cx="300" cy="300" r="276" fill="url(#agar)" stroke="#fff" stroke-opacity=".26" stroke-width="2"/>
+<circle cx="300" cy="300" r="262" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.5"/>
+<g class="sheen"><path d="${arc(276,-150,-104)}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><path d="${arc(276,30,52)}" fill="none" stroke="#64d2ff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></g>`;
+const grads=ORDER.map(s=>`<radialGradient id="cg-${s}" cx="42%" cy="40%" r="62%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".32" stop-color="${COL[s]}"/><stop offset="1" stop-color="${COL[s]}" stop-opacity=".62"/></radialGradient><radialGradient id="hg-${s}"><stop offset=".45" stop-color="${COL[s]}" stop-opacity=".42"/><stop offset="1" stop-color="${COL[s]}" stop-opacity="0"/></radialGradient>`).join("");
+$("plate").innerHTML=`<defs>${grads}</defs>`+layout.map((o,i)=>
+`<a class="col" href="#${o.it.id}" data-i="${i}" style="animation-delay:${(.2+i*.06).toFixed(2)}s" aria-label="${esc(o.it.t)}"><circle class="halo" cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${(o.r*2).toFixed(1)}" fill="url(#hg-${o.topic})"/><path d="${blob(o)}" fill="url(#cg-${o.topic})"/><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${(o.r*.55).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/></a>`).join("");
+
+/* Tooltip on the plate */
+const tip=$("tip"),dish=$("dish"),plate=$("plate");
+plate.addEventListener("pointermove",e=>{const a=e.target.closest(".col");if(!a){tip.classList.remove("on");return}
+  const o=layout[+a.dataset.i];tip.className="tip on c-"+o.topic;tip.innerHTML=`<small>${esc(SEC[o.topic]?.name||"")}</small>${esc(o.it.t)}`;
+  const b=dish.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(e.clientX-b.left+14,b.width-280))+"px";tip.style.top=(e.clientY-b.top+16)+"px"});
+plate.addEventListener("pointerleave",()=>tip.classList.remove("on"));
+
+/* Motile cells on the agar: run and tumble, paused when off screen */
+const cv=$("swim"),ctx=cv.getContext("2d"),rs=rng(99);
+let W=0,sw=[],visible=true,looping=false;
+const size=()=>{const b=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=b.width;cv.width=Math.round(W*dpr);cv.height=Math.round(W*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  sw=Array.from({length:70},()=>{const a=rs()*6.283,d=Math.sqrt(rs())*W*.4;return{x:W/2+Math.cos(a)*d,y:W/2+Math.sin(a)*d,a:rs()*6.283,v:.25+rs()*.55,L:4+rs()*5}})};
+const draw=move=>{ctx.clearRect(0,0,W,W);const R=W*.42,c=W/2,k=W/600*1.6;ctx.lineCap="round";ctx.lineWidth=1.6;
+  for(const s of sw){if(move){if(rs()<.012)s.a+=(rs()-.5)*2.6;s.x+=Math.cos(s.a)*s.v*k;s.y+=Math.sin(s.a)*s.v*k;const dx=s.x-c,dy=s.y-c;
+      if(Math.hypot(dx,dy)>R){s.a=Math.atan2(-dy,-dx)+(rs()-.5);s.x=c+dx*.98;s.y=c+dy*.98}}
+    ctx.strokeStyle=`rgba(190,225,255,${(.18+s.v*.35).toFixed(2)})`;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x-Math.cos(s.a)*s.L,s.y-Math.sin(s.a)*s.L);ctx.stroke()}};
+const loop=()=>{if(!visible||document.hidden){looping=false;return}draw(true);requestAnimationFrame(loop)};
+const start=()=>{if(reduce){draw(false);return}if(!looping){looping=true;requestAnimationFrame(loop)}};
+const roDish=new ResizeObserver(()=>{size();draw(false)});roDish.observe(cv);
+const ioDish=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()});ioDish.observe(dish);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)start()});
+
+/* Legend and figures under the plate */
+const byTopic=s=>items.filter(i=>i.topic===s).length;
+$("legend").innerHTML=ORDER.filter(byTopic).map(s=>`<span class="c-${s}"><i></i>${esc(SEC[s].name)} ${byTopic(s)}</span>`).join("");
+const S=[[iss.counts.scanned,"records scanned"],[iss.counts.candidates,"on topic"],[items.length,"selected"]];
+const statsEl=$("stats");
+statsEl.innerHTML=S.map(([n,l])=>`<div><b data-n="${+n}">${(+n).toLocaleString("en-GB")}</b><small>${esc(l)}</small></div>`).join("");
+if(!reduce){const t0=performance.now(),els=[...statsEl.querySelectorAll("b")];
+  const step=t=>{const p=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-p,3);for(const el of els)el.textContent=Math.round(+el.dataset.n*e).toLocaleString("en-GB");if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step)}
+
+/* Sequence ticker with the 515F and 806R primers hidden in it */
+const rq=rng(515);let seq="";const PR=["GTGYCAGCMGCCGCGGTAA","GGACTACNVGGGTWTCTAAT"];
+for(let i=0;i<8;i++){for(let j=0;j<46;j++){const b="ACGT"[Math.floor(rq()*4)];seq+=`<span class="b${b}">${b}</span>`}
+  seq+=[...PR[i%2]].map(b=>`<span class="pr b${"ACGT".includes(b)?b:"N"}">${b}</span>`).join("")}
+$("seq").innerHTML=`<p>${seq}</p><p>${seq}</p>`;
+
+/* Shared bits of an entry */
+const kick=it=>`<div class="kick">${preview?`<span class="num">${it.n}</span>`:""}<span class="sec">${esc(SEC[it.topic]?.name||"")}</span><span class="src">${esc(it.v)}</span>`+
+  (it.k==="preprint"?`<span class="pill">Preprint</span>`:"")+(it.kw?`<span class="pill radar">Radar</span>`:"")+`</div>`;
+
+/* Highlights */
+const hls=items.filter(i=>i.s==="highlights");
+$("hlText").textContent=`${words[hls.length]||hls.length} papers worth the time, picked from ${(+iss.counts.candidates).toLocaleString("en-GB")} on-topic candidates.`;
+$("hl").innerHTML=hls.map((it,k)=>
+`<article class="card c-${it.topic}" id="${it.id}"><div class="img">${specimen(it,"h"+k)}</div><div class="txt">${kick(it)}<h3>${esc(it.t)}</h3><p>${esc(it.m)}</p>`+
+(it.w?`<p class="why"><b>Why it matters.</b> ${esc(it.w)}</p>`:"")+`<a class="more" href="${href(it)}">Read the paper ›</a></div></article>`).join("");
+
+/* Sections */
+$("sections").innerHTML=ORDER.map(s=>{const list=items.filter(i=>i.s===s);if(!list.length)return "";
+  return `<section class="topic c-${s}" id="${s}"><div class="wrap"><div class="band"><div><h2>${esc(SEC[s].name)}</h2><p>${esc(SEC[s].description)}</p><span class="n">${list.length} paper${list.length>1?"s":""} this week</span></div><div class="art" aria-hidden="true">${art(s)}</div></div><div class="rows">`+
+  list.map((it,k)=>`<article class="row" id="${it.id}" data-kind="${esc(it.k)}" data-kw="${esc((it.kw||[]).join("|"))}"><div class="img">${specimen(it,s+k)}</div><div>${kick(it)}<h3>${esc(it.t)}</h3><p>${esc(it.m)}</p><a class="more" href="${href(it)}">Read the paper ›</a></div></article>`).join("")+
+  `</div></div></section>`}).join("");
+
+/* Radar chips */
+const radarN=items.filter(i=>i.kw).length;
+$("radarText").textContent=`${words[radarN]||radarN} paper${radarN===1?"":"s"} this week touch the topics followed most closely here. Pick one to filter the sections below.`;
+$("chips").innerHTML=D.radar.map(k=>{const n=items.filter(i=>(i.kw||[]).includes(k)).length;
+  return `<button class="chip" data-kw="${esc(k)}" aria-pressed="false"${n?"":" disabled"}><span>${esc(k)}</span><b>${n}</b></button>`}).join("");
+
+/* Filters */
+let kind="all",kw="";
+const kb={all:$("k-all"),journal:$("k-journal"),preprint:$("k-preprint")};
+const rb=$("k-radar"),clear=$("clear"),count=$("count");
+const total=items.filter(i=>i.s!=="highlights").length;
+const apply=()=>{let shown=0;
+  for(const sec of document.querySelectorAll(".topic")){let n=0;
+    for(const a of sec.querySelectorAll(".row")){const ks=a.dataset.kw?a.dataset.kw.split("|"):[];
+      const ok=(kind==="all"||a.dataset.kind===kind)&&(!kw||(kw==="*"?ks.length>0:ks.includes(kw)));a.hidden=!ok;if(ok)n++}
+    sec.hidden=n===0;shown+=n}
+  $("none").hidden=shown>0;
+  for(const k in kb)kb[k].setAttribute("aria-pressed",String(k===kind));
+  rb.setAttribute("aria-pressed",String(kw!==""));
+  for(const ch of document.querySelectorAll(".chip"))ch.setAttribute("aria-pressed",String(ch.dataset.kw===kw));
+  clear.hidden=kind==="all"&&!kw;
+  count.textContent=kw&&kw!=="*"?`${shown} on ${kw}`:kw?`${shown} radar papers`:`${shown} of ${total} papers`};
+for(const k in kb)kb[k].onclick=()=>{kind=k;apply()};
+rb.onclick=()=>{kw=kw?"":"*";apply()};
+clear.onclick=()=>{kind="all";kw="";apply()};
+for(const ch of document.querySelectorAll(".chip"))ch.onclick=()=>{kw=kw===ch.dataset.kw?"":ch.dataset.kw;apply();
+  $("controls").scrollIntoView({behavior:reduce?"auto":"smooth"})};
+apply();
+
+/* Archive: each issue as a small plate */
+const mini=list=>`<svg viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="276" fill="#0b0f14" stroke="currentColor" stroke-opacity=".25" stroke-width="10"/>${list.map(o=>`<path d="${blob(o)}" fill="${COL[o.topic]||"#64d2ff"}"/>`).join("")}</svg>`;
+const plates=D.archive.map(a=>{const lay=layoutFor(a.week,a.cols.map(([t,b])=>({topic:t,big:!!b}))),here=a.week===iss.issue&&!preview;
+  return `<a class="plate${here?" here":""}" href="${root}issues/${esc(a.week)}/">${mini(lay)}<div><b>${esc(a.week)}</b><small>${esc(shortRange(a.start,a.end))}, ${a.n} papers${here?", this issue":""}</small></div></a>`});
+if(D.next&&!D.archive.some(a=>a.week===D.next.week))plates.unshift(`<div class="plate soon">${mini([])}<div><b>${esc(D.next.week)}</b><small>${esc(shortRange(D.next.start,D.next.end))}, builds ${esc(day(D.next.builds,{weekday:"long",day:"numeric",month:"short"}))}</small></div></div>`);
+$("plates").innerHTML=plates.join("");
+
+/* Reading progress along the bottom of the navigation bar */
+const prog=$("prog");let ticking=false;
+addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform=`scaleX(${h>0?(scrollY/h).toFixed(4):0})`;ticking=false})},{passive:true});
+}
+</script>
+</body>
+</html>

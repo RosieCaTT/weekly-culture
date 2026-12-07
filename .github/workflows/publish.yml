@@ -1,0 +1,76 @@
+# Publish a reviewed preview, optionally dropping papers by their yellow numbers.
+name: Publish an issue
+
+on:
+  workflow_dispatch:
+    inputs:
+      remove:
+        description: "Numbers of papers to drop, e.g. 3, 7, 12. Leave empty to keep them all."
+        required: false
+        default: ""
+      week:
+        description: "Week to publish, e.g. 2026-W50. Leave empty for the latest preview."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Move the preview into the archive
+        id: pub
+        env:
+          WEEK: ${{ inputs.week }}
+          REMOVE: ${{ inputs.remove }}
+        run: python pipeline/publish.py --week "$WEEK" --remove "$REMOVE"
+
+      - name: Build pages
+        run: python pipeline/build.py
+
+      - name: Save
+        env:
+          WEEK: ${{ steps.pub.outputs.week }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data docs
+          git commit -m "Publish ${WEEK:-site}" || echo "Nothing new to save"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Close the review
+        if: steps.pub.outputs.week != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEEK: ${{ steps.pub.outputs.week }}
+          URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          for n in $(gh issue list --state open --search "Review $WEEK in:title" --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Published: ${URL}issues/$WEEK/"
+          done

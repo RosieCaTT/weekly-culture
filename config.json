@@ -1,0 +1,52 @@
+{
+ "site": {
+  "name": "The Weekly Culture",
+  "subtitle": "Curated advances in bioinformatics and microbial ecology",
+  "timezone": "Australia/Brisbane"
+ },
+ "about": {
+  "name": "Rory Chao",
+  "role": "PhD researcher in microbial ecology, The University of Queensland, Brisbane",
+  "bio": "Working on integrated metagenomics and metatranscriptomics of anaerobic digestion systems, with a focus on Bathyarchaeia and the anaerobic degradation of aromatic compounds.",
+  "links": [
+   {"label": "ORCID", "url": ""},
+   {"label": "Google Scholar", "url": ""},
+   {"label": "GitHub", "url": ""},
+   {"label": "Email", "url": ""}
+  ]
+ },
+ "curation": {
+  "model": "claude-sonnet-5-5",
+  "papers": 25,
+  "highlights": 5,
+  "max_tokens": 12000
+ },
+ "sections": [
+  {"id": "communities", "name": "Communities & ecosystems", "short": "Communities", "description": "Who lives where, and why: assembly, biogeography and habitats."},
+  {"id": "biogeo", "name": "Biogeochemistry", "short": "Biogeochemistry", "description": "Microbes moving elements: methane, nitrogen, metals and carbon."},
+  {"id": "engineered", "name": "Engineered systems", "short": "Engineered", "description": "Digesters, reactors and treatment plants, from mechanism to full scale."},
+  {"id": "genomes", "name": "Genomes & new lineages", "short": "Genomes", "description": "New branches, odd biology and genomes from the uncultured majority."},
+  {"id": "viruses", "name": "Viruses & mobile DNA", "short": "Viruses", "description": "Phages, plasmids and the defences raised against them."},
+  {"id": "methods", "name": "Methods & tools", "short": "Methods", "description": "New software, database releases and benchmarks."}
+ ],
+ "radar": ["Anaerobic digestion", "Syntrophy", "Metatranscriptomics", "Lignin & aromatics", "Bathyarchaeia"],
+ "sources": {
+  "biorxiv_categories": ["microbiology", "bioinformatics", "ecology", "genomics", "evolutionary biology", "systems biology", "synthetic biology", "biochemistry", "plant biology"],
+  "pubmed_queries": {
+   "ecology_journals": "(\"ISME J\"[ta] OR \"ISME Commun\"[ta] OR \"Nat Microbiol\"[ta] OR \"Nat Rev Microbiol\"[ta] OR \"Microbiome\"[ta] OR \"mSystems\"[ta] OR \"Environ Microbiol\"[ta] OR \"Environ Microbiol Rep\"[ta] OR \"FEMS Microbiol Ecol\"[ta] OR \"Microb Ecol\"[ta] OR \"Appl Environ Microbiol\"[ta] OR \"Environ Microbiome\"[ta] OR \"mBio\"[ta] OR \"Microb Genom\"[ta])",
+   "broad_journals": "(\"Nature\"[ta] OR \"Science\"[ta] OR \"Cell\"[ta] OR \"Proc Natl Acad Sci U S A\"[ta] OR \"Nat Commun\"[ta] OR \"Sci Adv\"[ta] OR \"Curr Biol\"[ta] OR \"Nat Ecol Evol\"[ta]) AND MICROBIAL",
+   "environment_journals": "(\"Water Res\"[ta] OR \"Environ Sci Technol\"[ta] OR \"Bioresour Technol\"[ta]) AND MICROBIAL",
+   "bioinformatics_journals": "(\"Bioinformatics\"[ta] OR \"Nucleic Acids Res\"[ta] OR \"Genome Biol\"[ta] OR \"Nat Methods\"[ta] OR \"Nat Biotechnol\"[ta] OR \"Brief Bioinform\"[ta] OR \"BMC Bioinformatics\"[ta] OR \"Genome Res\"[ta] OR \"NAR Genom Bioinform\"[ta] OR \"Gigascience\"[ta]) AND MICROBIAL",
+   "radar_topics": "(\"anaerobic digestion\"[tiab] OR \"anaerobic digester\"[tiab] OR Bathyarchae*[tiab] OR metatranscriptom*[tiab] OR syntroph*[tiab] OR (lignin[tiab] AND (anaerobic[tiab] OR microbial[tiab])) OR (\"aromatic compounds\"[tiab] AND anaerobic[tiab]))"
+  },
+  "microbial_filter": "(microbial[tiab] OR microbiome*[tiab] OR microbiota[tiab] OR metagenom*[tiab] OR metatranscriptom*[tiab] OR bacteria*[tiab] OR archaea*[tiab] OR prokaryot*[tiab] OR phage*[tiab] OR virome*[tiab] OR methanogen*[tiab] OR fungal[tiab])"
+ },
+ "journal_names": {
+  "Proc Natl Acad Sci U S A": "PNAS",
+  "ISME J": "The ISME Journal",
+  "ISME Commun": "ISME Communications",
+  "Environ Sci Technol": "Environmental Science & Technology",
+  "NAR Genom Bioinform": "NAR Genomics and Bioinformatics",
+  "Sci Adv": "Science Advances"
+ }
+}

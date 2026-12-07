@@ -1,0 +1,273 @@
+{
+ "issue": "2026-W49",
+ "window_start": "2026-11-30",
+ "window_end": "2026-12-06",
+ "counts": {
+  "scanned": 996,
+  "candidates": 268,
+  "selected": 25
+ },
+ "items": [
+  {
+   "s": "highlights",
+   "k": "journal",
+   "v": "Nature",
+   "doi": "10.1038/s41586-026-11359-w",
+   "t": "Stable microbial states in an unstable Arctic landscape",
+   "m": "Seven years of multi-omics across three habitats of a thawing permafrost peatland found no gradual drift in any habitat's microbiome under warming. Habitat-specific dispersal and functional redundancy among versatile carbon generalists appear to hold each community in place.",
+   "c": "communities",
+   "w": "Permafrost carbon feedbacks are usually modelled as a smooth microbial response to warming. This argues the interesting action is at abrupt habitat transitions instead.",
+   "n": 1
+  },
+  {
+   "s": "highlights",
+   "k": "journal",
+   "v": "Nature",
+   "doi": "10.1038/s41586-026-11358-x",
+   "t": "Fungal-bacterial cooperation secures plant growth under nitrogen limitation",
+   "m": "The root endophyte Colletotrichum tofieldiae passes nitrogen to its host through a fungal nitrate-assimilation regulator while the plant's own nitrate transporters take up more as well. Its hyphae also ferry a growth-promoting Paraburkholderia, and each partner limits the other's colonisation.",
+   "c": "communities",
+   "w": "A worked example of a three-way symbiosis where the reciprocal restraint, not just the nutrient transfer, is what keeps the partnership stable.",
+   "n": 2
+  },
+  {
+   "s": "highlights",
+   "k": "preprint",
+   "v": "bioRxiv",
+   "doi": "10.64898/2026.11.30.770408",
+   "t": "Fastest known bacterium powers emergent collective motility with internal respiratory membranes",
+   "m": "A cultivated sulfur oxidiser, Candidatus Thiovulum citatum ST-3, averages 1.2 mm per second, which is roughly twenty times the usual bacterial swimming speed. Despite a 2 Mbp genome it builds internal membranes bearing ATP synthase that expand its respiratory surface about fivefold, and populations self-organise into structures that reshape the local oxic-anoxic interface.",
+   "c": "biogeo",
+   "w": "Cells that rearrange their own redox boundary are a reminder that microscale gradients are partly biологically built, not just imposed.",
+   "n": 3
+  },
+  {
+   "s": "highlights",
+   "k": "journal",
+   "v": "Cell",
+   "doi": "10.1016/j.cell.2026.11.001",
+   "t": "Systematic discovery of TIR-based immune signaling systems in bacteria",
+   "m": "A scan of bacterial defence islands turned up Thoeris systems with about thirty predicted effectors, fifteen of which were verified to defend against phage. Some generate the same signalling molecules that carry plant and human innate immune signals, and such systems sit in at least 8% of bacterial genomes.",
+   "c": "viruses",
+   "w": "Defence-island mining keeps yielding signalling chemistry shared across the tree of life, and the effector repertoire is far wider than the known systems suggested.",
+   "n": 4
+  },
+  {
+   "s": "highlights",
+   "k": "preprint",
+   "v": "bioRxiv",
+   "doi": "10.64898/2026.12.01.769425",
+   "t": "Reassignment of the Arginine Codon CGA to a Translation Stop Coupled to Concerted aRF1 Remodeling and Conserved Internal R123 Selection in Cultured Thermoacidophilic Archaea (Tardisphaera)",
+   "m": "Across all high-quality genomes of the archaeal family Tardisphaeraceae, including two cultured type strains, CGA appears to work as a fourth stop codon alongside the canonical three. Every genome rebuilds all three stop-recognition loops of release factor aRF1, and a weakened arginine tRNA is retained rather than lost.",
+   "c": "genomes",
+   "w": "Sense-to-stop reassignment was thought to be confined to organelles. A cultured archaeal model makes the mechanism testable rather than inferred from metagenomes.",
+   "n": 5
+  },
+  {
+   "s": "communities",
+   "k": "journal",
+   "v": "ISME Communications",
+   "doi": "10.1093/ismeco/ycag333",
+   "t": "Core bacterial genomic traits and niche breadth: community-level relationships driven by soil gradients, absent at the taxon level",
+   "m": "In a national soil survey, genome size, coding density and rRNA copy number failed to separate generalist from specialist taxa at the level of individual sequence variants. The trait-niche relationship appeared only in community-weighted means, and null models traced most of it to lineage turnover along the pH gradient.",
+   "n": 6
+  },
+  {
+   "s": "communities",
+   "k": "journal",
+   "v": "The ISME Journal",
+   "doi": "10.1093/ismejo/wrag301",
+   "t": "In high-latitude soda lakes, alkaliphilic cyanobacteria thrive during winter",
+   "m": "Freezing concentrates alkalinity in a Canadian soda lake, yet cyanobacterial transcriptional activity peaked in winter and both ice and brine turned visibly green. Laboratory work on one isolate showed falling light and shortening days triggering changes to glycogen storage, cell wall and membrane, and the same genes mattered in the lake.",
+   "n": 7
+  },
+  {
+   "s": "communities",
+   "k": "journal",
+   "v": "Molecular Ecology",
+   "doi": "10.1111/mec.70695",
+   "t": "Divergent Drivers of Soil Microbial Functional Potential and Expression Revealed by DNA- and RNA-Based Meta-Omics",
+   "m": "Paired soil metagenomes and metatranscriptomes from 21 restoration sites overlapped 97% taxonomically but only 31% functionally, with weak correlation in relative abundances. Soil temperature explained DNA-based functional dissimilarity while moisture explained the RNA-based pattern.",
+   "kw": [
+    "Metatranscriptomics"
+   ],
+   "n": 8
+  },
+  {
+   "s": "biogeo",
+   "k": "journal",
+   "v": "ISME Communications",
+   "doi": "10.1093/ismeco/ycag316",
+   "t": "Manganese-dependent ammonium oxidation associated with sulfur redox cycling in lake sediments",
+   "m": "Lake sediment incubations point to a two-step relay in which ammonium reduces sulfate to sulfide and manganese oxide then oxidises that sulfide. A novel Desulfobulbales lineage carries genes for both manganese reduction and sulfide oxidation, making anammox less exclusively a nitrite-dependent process.",
+   "n": 9
+  },
+  {
+   "s": "biogeo",
+   "k": "journal",
+   "v": "Environmental Science & Technology",
+   "doi": "10.1021/acs.est.5c18567",
+   "t": "A Chain of Multiple Cryptic N-Fe-Mn-CH4 Redox Couplings in Methanogenic Lake Sediments",
+   "m": "In sulfate-poor methanogenic sediments, labelled ammonium produced nitrite and dinitrogen, implying anaerobic ammonium oxidation coupled to metal reduction. Nitrite was consumed again by iron oxidation, with some of that iron supplied by iron-dependent methane oxidation, and NC10 bacteria may support aerobic methanotrophy without external oxygen.",
+   "n": 10
+  },
+  {
+   "s": "biogeo",
+   "k": "journal",
+   "v": "Environmental Science & Technology",
+   "doi": "10.1021/acs.est.6c09462",
+   "t": "Distinct Methane-Cycling Pathways Drive Variable Surface Flux in Freshwater Wetlands",
+   "m": "Genome-resolved metatranscriptomes from six prairie wetlands matched to porewater chemistry and chamber fluxes show equivalent methane production arising through different methanogenic pathways. Production was a poor predictor of emission; site-specific controls on methanotrophy set the flux.",
+   "kw": [
+    "Metatranscriptomics"
+   ],
+   "n": 11
+  },
+  {
+   "s": "biogeo",
+   "k": "journal",
+   "v": "Environmental Science & Technology",
+   "doi": "10.1021/acs.est.6c08145",
+   "t": "Physiological Adaptation of Comammox Nitrospira to Acidic pH Suppresses N2O Production",
+   "m": "Cultures of a complete ammonia oxidiser held at pH 6.5, 7.5 and 8.5 kept nitrifying under mild acidification but grew far less, and both N2O yield and hydroxylamine release fell. Isotopomer signatures kept hydroxylamine chemistry as the dominant N2O source, which is the opposite of the response reported for canonical ammonia oxidisers.",
+   "n": 12
+  },
+  {
+   "s": "engineered",
+   "k": "journal",
+   "v": "Bioresource Technology",
+   "doi": "10.1016/j.biortech.2026.136369",
+   "t": "Coprothermobacter - Methanothermobacter consortium restores methanogenesis in an ammonium-inhibited anaerobic digester",
+   "m": "A two-member inoculum brought a thermophilic digester back to 87.7% of its pre-shock methane performance under ammonium stress and held for a further fifty days. The authors attribute the recovery to hydrogen consumption easing VFA oxidation thermodynamics, with Methanothermobacter and Syntrophaceticus enriching in turn.",
+   "kw": [
+    "Anaerobic digestion",
+    "Syntrophy"
+   ],
+   "n": 13
+  },
+  {
+   "s": "engineered",
+   "k": "preprint",
+   "v": "bioRxiv",
+   "doi": "10.64898/2026.11.27.769773",
+   "t": "Electroactive Pathway Activation by Zero-Valent Iron Promotes Syntrophic Acetate Oxidation and DIET in Low-Temperature Anaerobic Digestion",
+   "m": "Paired metagenomics and metatranscriptomics with a silica-coated iron control found syntrophic acetate oxidation transcripts enriched specifically on conductive particle surfaces. Multiheme c-type cytochromes and cytochrome biogenesis were up-regulated alongside them, and co-occurred within the same genomes.",
+   "kw": [
+    "Anaerobic digestion",
+    "Syntrophy",
+    "Metatranscriptomics"
+   ],
+   "n": 14
+  },
+  {
+   "s": "engineered",
+   "k": "journal",
+   "v": "Water Research",
+   "doi": "10.1016/j.watres.2026.127420",
+   "t": "Energy conservation networks in anaerobic methanogenesis: From electron transfer mechanisms to system-level coupling",
+   "m": "A review that treats digester instability as a bioenergetic problem and puts reverse electron transport, direct interspecies electron transfer and electron bifurcation into one framework. It separates molecular proton-coupled electron transfer from whether extracellular electron delivery, proton supply and membrane gradients are compatible at system level.",
+   "kw": [
+    "Anaerobic digestion",
+    "Syntrophy"
+   ],
+   "n": 15
+  },
+  {
+   "s": "engineered",
+   "k": "journal",
+   "v": "Bioresource Technology",
+   "doi": "10.1016/j.biortech.2026.136417",
+   "t": "Combined application of White-Rot fungi inoculation and intermittent Micro-Aeration: A Novel strategy for enhancing Methane production from recalcitrant substrates",
+   "m": "Straw digestion gained 13.3-21.1% methane over an inactivated-fungi control, with a synergy factor near 1.7 between the fungi and the aeration. Redox oscillation driving hydroxyl radical formation and lignin-degrading enzyme activity is offered as the mechanism, supported by digestate carbon chemistry.",
+   "kw": [
+    "Anaerobic digestion",
+    "Lignin & aromatics"
+   ],
+   "n": 16
+  },
+  {
+   "s": "genomes",
+   "k": "journal",
+   "v": "ISME Communications",
+   "doi": "10.1093/ismeco/ycag317",
+   "t": "The novel, widespread sponge-associated phylum Spongivicinota shows metabolic complementarity to its sister phylum Latescibacterota",
+   "m": "Seventeen genomes from deep-sea sponges resolve a globally distributed clade that had collected several placeholder names into a proposed phylum. Reconstruction with transcriptomic support points to complex peptide degradation and enhanced B12 and iron uptake, with several vitamins apparently obtained across phyla.",
+   "n": 17
+  },
+  {
+   "s": "genomes",
+   "k": "preprint",
+   "v": "bioRxiv",
+   "doi": "10.64898/2026.12.01.770337",
+   "t": "Molecular interrogation of Patescibacteria reveals an unprecedented transcriptional regulator that underpins the epibiotic life cycle",
+   "m": "Separating host-seeking from host-feeding cells shows quiescent seekers holding on to the machinery they need to switch, and the switch itself unfolding in waves of linked genes. A phylum-restricted regulator competes with the housekeeping sigma factor at the promoter, and one of its targets is an adhesin that binds permissive hosts.",
+   "n": 18
+  },
+  {
+   "s": "genomes",
+   "k": "preprint",
+   "v": "bioRxiv",
+   "doi": "10.64898/2026.12.02.770904",
+   "t": "Phylogenetically diverse fungi harbor plant- and algal-derived plastids",
+   "m": "Plastid 16S sequences turned up in hundreds of fungal cultures screened for bacterial associates, and imaging placed plastids inside Trichoderma and Mortierella cells. Screens of more than 75,000 public fungal datasets found about a thousand matches, and uptake of isolated chloroplasts was reproduced in culture.",
+   "n": 19
+  },
+  {
+   "s": "viruses",
+   "k": "preprint",
+   "v": "bioRxiv",
+   "doi": "10.64898/2026.11.29.770030",
+   "t": "Post-fire soil viral communities follow trait-based recovery trajectories with consequences for nitrogen cycling",
+   "m": "Burned chaparral soils tracked for 17 weeks show DNA viral richness recovering in five to seven weeks depending on fire intensity, led by phages of fire-tolerant hosts. RNA viromes destabilised in step with fungal mortality rather than heat itself, and viruses of nitrifier and denitrifier guilds followed opposite trajectories.",
+   "n": 20
+  },
+  {
+   "s": "viruses",
+   "k": "preprint",
+   "v": "bioRxiv",
+   "doi": "10.64898/2026.12.03.770804",
+   "t": "High and variable costs of immunity against plasmids drive a sparse distribution of defence systems in bacteria",
+   "m": "In Escherichia coli, restriction-modification systems blocked plasmids from establishing entry exclusion, leaving cells to die of unregulated conjugative mating. The cost varied enormously between plasmid-defence pairings, and a model built on it reproduced how rare and patchily distributed defence systems are in genomes.",
+   "n": 21
+  },
+  {
+   "s": "viruses",
+   "k": "preprint",
+   "v": "bioRxiv",
+   "doi": "10.64898/2026.11.26.769424",
+   "t": "Niche Overlap Determines Phage Predation Impact on Bacterial Diversity",
+   "m": "Passaging synthetic Bifidobacterium communities on simple or complex carbon with and without phage gave kill-the-winner diversification in the simple case and stable coexistence with little diversity change in the complex one. A model confirms niche overlap alone is enough to flip the outcome.",
+   "n": 22
+  },
+  {
+   "s": "methods",
+   "k": "journal",
+   "v": "Nucleic Acids Research",
+   "doi": "10.1093/nar/gkag1262",
+   "t": "MEGARes 4.0 and AMR++ 4.0: expanded, flexible resources for comprehensive resistome characterization in high-throughput analysis of metagenomic data",
+   "m": "The database grows to 11,506 resistance gene accessions, about 32% more than version 3, with explicit sequence-cluster identifiers and cross-database accession mapping. The pipeline adds configurable coverage filters, read-level deduplication and a module for variation within resistance genes.",
+   "n": 23
+  },
+  {
+   "s": "methods",
+   "k": "journal",
+   "v": "Bioinformatics (Oxford, England)",
+   "doi": "10.1093/bioinformatics/btag870",
+   "t": "MetaTracer: an alignment-based framework for high-resolution taxonomic and functional assignment of bacterial metatranscriptomic reads",
+   "m": "MetaTracer assigns metatranscriptomic reads to both taxa and expressed genes in one nucleotide-level pass, keeping species resolution that k-mer and protein-based routes tend to lose. Retained alignment coordinates let expression be attributed to particular organisms.",
+   "kw": [
+    "Metatranscriptomics"
+   ],
+   "n": 24
+  },
+  {
+   "s": "methods",
+   "k": "journal",
+   "v": "Bioinformatics (Oxford, England)",
+   "doi": "10.1093/bioinformatics/btag901",
+   "t": "REMAG: recovery of eukaryotic genomes from metagenomic data using non-contrastive self-supervised learning",
+   "m": "REMAG targets the eukaryotic gap in binning: a fine-tuned genomic foundation model filters eukaryotic contigs, then a Siamese network combines composition and differential coverage before clustering under eukaryotic single-copy gene constraints. It recovered more near-complete eukaryotic genomes than existing tools on simulated and real long-read data.",
+   "n": 25
+  }
+ ]
+}

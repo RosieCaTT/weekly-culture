@@ -1,0 +1,98 @@
+# Every Monday evening in Brisbane: build last week's issue as a preview and ask for a review.
+name: Weekly issue
+
+on:
+  schedule:
+    - cron: "17 8 * * 1"   # 08:17 UTC on Monday = 18:17 in Brisbane
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Any date in the week to build (YYYY-MM-DD). Leave empty for last week."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Plan the week
+        id: plan
+        env:
+          START: ${{ inputs.start }}
+        run: python pipeline/plan.py "$START"
+
+      - name: Fetch candidates from bioRxiv and PubMed
+        if: steps.plan.outputs.skip == 'false'
+        env:
+          WEEK: ${{ steps.plan.outputs.week }}
+          FROM: ${{ steps.plan.outputs.start }}
+          TO: ${{ steps.plan.outputs.end }}
+        run: python pipeline/fetch_week.py "$WEEK" "$FROM" "$TO"
+
+      - name: Pick and summarise with Claude
+        if: steps.plan.outputs.skip == 'false'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WEEK: ${{ steps.plan.outputs.week }}
+        run: python pipeline/curate.py "$WEEK"
+
+      - name: Check every DOI against Crossref
+        if: steps.plan.outputs.skip == 'false'
+        env:
+          WEEK: ${{ steps.plan.outputs.week }}
+        run: python pipeline/verify.py "$WEEK"
+
+      - name: Build pages
+        if: steps.plan.outputs.skip == 'false'
+        run: python pipeline/build.py
+
+      - name: Save the preview
+        if: steps.plan.outputs.skip == 'false'
+        env:
+          WEEK: ${{ steps.plan.outputs.week }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          git commit -m "Preview $WEEK" || echo "Nothing new to save"
+          git push
+
+      - uses: actions/configure-pages@v5
+        if: steps.plan.outputs.skip == 'false'
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.plan.outputs.skip == 'false'
+        with:
+          path: docs
+      - name: Deploy
+        id: deploy
+        if: steps.plan.outputs.skip == 'false'
+        uses: actions/deploy-pages@v4
+
+      - name: Ask for a review
+        if: steps.plan.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEEK: ${{ steps.plan.outputs.week }}
+          URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          python pipeline/review_issue.py "$WEEK" "$URL" > review.md
+          gh issue create --title "Review $WEEK" --body-file review.md
