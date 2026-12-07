@@ -1,13 +1,13 @@
 # The Weekly Culture
 
 Curated advances in bioinformatics and microbial ecology: a weekly digest that GitHub Actions builds,
-Claude curates and GitHub Pages serves. Nothing goes live until you have looked at it.
+an AI model (OpenAI by default) curates and GitHub Pages serves. Nothing goes live until you have looked at it.
 
 ## How a week runs
 
 | When | Workflow | What happens |
 |---|---|---|
-| Monday 18:17 Brisbane | **Weekly issue** | Fetches last week's bioRxiv preprints and new PubMed papers, asks Claude to pick 25 and summarise them, checks every DOI against Crossref, publishes a preview and opens a `Review YYYY-Www` issue (GitHub emails you). |
+| Monday 18:17 Brisbane | **Weekly issue** | Fetches last week's bioRxiv preprints and new PubMed papers, asks the AI model to pick 25 and summarise them, checks every DOI against Crossref, publishes a preview and opens a `Review YYYY-Www` issue (GitHub emails you). |
 | When you are happy | **Publish an issue** | Drops any paper numbers you type in, moves the week into the archive, updates the site and closes the review issue. |
 | Whenever you change a file | **Deploy site** | Rebuilds and redeploys, so edits to `config.json` show up within a minute or two. |
 
@@ -35,7 +35,7 @@ Claude curates and GitHub Pages serves. Nothing goes live until you have looked 
 - 姓名、简介、链接：`about`（链接留空就不显示；Email 那项直接填邮箱地址）
 - 雷达关键词：`radar`
 - 每周篇数和精选数：`curation.papers`、`curation.highlights`
-- 模型：`curation.model`（改成 `claude-haiku-5-5` 会便宜很多，但挑选质量会下降一些）
+- 模型：`curation.provider` 填 `openai` 或 `anthropic`，`curation.model` 填对应的模型名
 - 运行时间：`.github/workflows/weekly.yml` 里的 `cron`（用的是 UTC 时间）
 
 ## Running it by hand
@@ -43,7 +43,7 @@ Claude curates and GitHub Pages serves. Nothing goes live until you have looked 
 ```bash
 python pipeline/plan.py                 # which week is due
 python pipeline/fetch_week.py 2026-W50 2026-12-07 2026-12-13
-ANTHROPIC_API_KEY=... python pipeline/curate.py 2026-W50
+OPENAI_API_KEY=... python pipeline/curate.py 2026-W50
 python pipeline/verify.py 2026-W50
 python pipeline/build.py                # writes docs/, including docs/preview/2026-W50/
 python pipeline/publish.py --remove "3, 7"

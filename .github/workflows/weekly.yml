@@ -48,9 +48,10 @@ jobs:
           TO: ${{ steps.plan.outputs.end }}
         run: python pipeline/fetch_week.py "$WEEK" "$FROM" "$TO"
 
-      - name: Pick and summarise with Claude
+      - name: Pick and summarise with AI
         if: steps.plan.outputs.skip == 'false'
         env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WEEK: ${{ steps.plan.outputs.week }}
         run: python pipeline/curate.py "$WEEK"

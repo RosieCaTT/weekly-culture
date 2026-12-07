@@ -1,4 +1,4 @@
-"""Pick, sort and summarise the week's papers with Claude.
+"""Pick, sort and summarise the week's papers with an AI model (OpenAI or Claude, set in config.json).
 
 Usage: python pipeline/curate.py WEEK
        python pipeline/curate.py WEEK --from-issue FILE   (reuse picks from an existing issue; no API call)
@@ -17,6 +17,7 @@ import urllib.request
 from common import CANDIDATES, CONFIG, PENDING, load, number_items, save
 
 API = "https://api.anthropic.com/v1/messages"
+OPENAI_API = "https://api.openai.com/v1/chat/completions"
 CUR = CONFIG["curation"]
 SECTIONS = CONFIG["sections"]
 RADAR = CONFIG["radar"]
@@ -90,6 +91,42 @@ def call_claude(system, user):
             sys.exit(f"Could not reach the Claude API: {e}")
 
 
+def call_openai(system, user):
+    """Same job through OpenAI's Chat Completions API, asking for a JSON reply."""
+    key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if not key:
+        sys.exit("OPENAI_API_KEY is not set. Add it under Settings > Secrets and variables > Actions.")
+    body = json.dumps({"model": CUR["model"], "max_completion_tokens": CUR["max_tokens"],
+                       "response_format": {"type": "json_object"},
+                       "messages": [{"role": "system", "content": system},
+                                    {"role": "user", "content": user}]}).encode()
+    headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request(OPENAI_API, data=body, headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=900) as r:
+                reply = json.loads(r.read())
+            use = reply.get("usage", {})
+            print(f"OpenAI: {use.get('prompt_tokens')} tokens in, {use.get('completion_tokens')} out", file=sys.stderr)
+            return reply["choices"][0]["message"].get("content") or ""
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode(errors="replace")[:300]
+            if e.code in (429, 500, 502, 503) and attempt < 4 and "insufficient_quota" not in detail:
+                print(f"OpenAI busy ({e.code}); waiting", file=sys.stderr)
+                time.sleep(30 * (attempt + 1))
+                continue
+            sys.exit(f"OpenAI API error {e.code}: {detail}")
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt < 4:
+                time.sleep(30 * (attempt + 1))
+                continue
+            sys.exit(f"Could not reach the OpenAI API: {e}")
+
+
+def call_model(system, user):
+    return call_openai(system, user) if CUR.get("provider", "anthropic") == "openai" else call_claude(system, user)
+
+
 def parse(text):
     """Pull the JSON object out of the reply, tolerating code fences."""
     m = re.search(r"\{.*\}", text, re.S)
@@ -155,11 +192,11 @@ if __name__ == "__main__":
         limit = 1400 if len(cands) <= 300 else 900
         for attempt in range(2):
             try:
-                picks = parse(call_claude(system, user_prompt(cands, limit)))
+                picks = parse(call_model(system, user_prompt(cands, limit)))
                 break
             except (ValueError, KeyError, json.JSONDecodeError) as e:
                 if attempt:
-                    sys.exit(f"Could not read Claude's reply as JSON: {e}")
+                    sys.exit(f"Could not read the model's reply as JSON: {e}")
                 print("Reply was not valid JSON; asking again", file=sys.stderr)
     items = assemble(cands, picks)
     save(PENDING / f"{args.week}.json", {
